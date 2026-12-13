@@ -11,10 +11,12 @@ namespace ffxigamma {
         private const string KeyInst = @"SOFTWARE\PlayOnline\InstallFolder";
 
         private static object GetRegistryValue(string key, string name, object defaultValue) {
-            var subKey = Registry.LocalMachine.OpenSubKey(key);
-            if (subKey == null) return defaultValue;
+            using (var baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32))
+            using (var subKey = baseKey.OpenSubKey(key, false)) {
+                if (subKey == null) return defaultValue;
 
-            return subKey.GetValue(name, defaultValue);
+                return subKey.GetValue(name, defaultValue);
+            }
         }
 
         public static bool IsFullScreenMode() {
