@@ -17,15 +17,13 @@ namespace ffxigamma {
             this.StartProgramCommandLine = "";
         }
 
-        public static SecureConfig Default {
-            get {
-                return new SecureConfig { Version = App.Version };
-            }
+        public static SecureConfig Default() {
+            return new SecureConfig { Version = App.Version };
         }
 
         public static SecureConfig Load(string path) {
             using (var fs = File.OpenRead(path)) {
-                if (!OwnerIsAdmin(path)) return Default;
+                if (!OwnerIsAdmin(path)) return Default();
 
                 var doc = new XmlDocument();
                 doc.PreserveWhitespace = true;

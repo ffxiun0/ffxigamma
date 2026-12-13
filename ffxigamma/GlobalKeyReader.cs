@@ -36,10 +36,10 @@ namespace ffxigamma {
             repeatTimer.Interval = DefaultRepeatDelay;
             repeatTimer.Tick += RepeatTimer_Tick;
 
-            now = GlobalKeys.Empty;
-            down = GlobalKeys.Empty;
-            up = GlobalKeys.Empty;
-            prev = GlobalKeys.Empty;
+            now = GlobalKeys.Empty();
+            down = GlobalKeys.Empty();
+            up = GlobalKeys.Empty();
+            prev = GlobalKeys.Empty();
         }
 
         public GlobalKeyReader(IContainer container) : this() {
@@ -75,7 +75,7 @@ namespace ffxigamma {
         public void Start() {
             if (timer.Enabled) return;
 
-            prev = GlobalKeys.Now;
+            prev = GlobalKeys.Now();
             timer.Start();
         }
 
@@ -99,7 +99,7 @@ namespace ffxigamma {
         }
 
         void Timer_Tick(object sender, EventArgs e) {
-            now = GlobalKeys.Now;
+            now = GlobalKeys.Now();
             down = GlobalKeys.Diff(prev, now);
             up = GlobalKeys.Diff(now, prev);
             prev = now;

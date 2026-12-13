@@ -39,7 +39,7 @@ namespace ffxigamma {
             imageTextEditor = new ImageTextEditor();
             windowSettingsEditor = new WindowSettingsEditor();
 
-            Config = Config.Default;
+            Config = Config.Default();
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -245,8 +245,8 @@ namespace ffxigamma {
         }
 
         private void uiReset_Click(object sender, EventArgs e) {
-            Config = Config.Default;
-            SecureConfig = SecureConfig.Default;
+            Config = Config.Default();
+            SecureConfig = SecureConfig.Default();
         }
 
         private void uiOk_Click(object sender, EventArgs e) {

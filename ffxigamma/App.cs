@@ -136,13 +136,13 @@ namespace ffxigamma {
             try {
                 return Config.Load(GetConfigPath());
             }
-            catch (FileNotFoundException) { return Config.Default; }
-            catch (DirectoryNotFoundException) { return Config.Default; }
-            catch (InvalidOperationException) { return Config.Default; }
+            catch (FileNotFoundException) { return Config.Default(); }
+            catch (DirectoryNotFoundException) { return Config.Default(); }
+            catch (InvalidOperationException) { return Config.Default(); }
             catch (Exception ex) {
                 if (showError)
                     Popup.Exception(ex, Properties.Resources.ConfigLoadError);
-                return Config.Default;
+                return Config.Default();
             }
         }
 
@@ -161,13 +161,13 @@ namespace ffxigamma {
             try {
                 return SecureConfig.Load(GetSecureConfigPath());
             }
-            catch (FileNotFoundException) { return SecureConfig.Default; }
-            catch (DirectoryNotFoundException) { return SecureConfig.Default; }
-            catch (InvalidOperationException) { return SecureConfig.Default; }
+            catch (FileNotFoundException) { return SecureConfig.Default(); }
+            catch (DirectoryNotFoundException) { return SecureConfig.Default(); }
+            catch (InvalidOperationException) { return SecureConfig.Default(); }
             catch (Exception ex) {
                 if (showError)
                     Popup.Exception(ex, Properties.Resources.ConfigLoadError);
-                return SecureConfig.Default;
+                return SecureConfig.Default();
             }
         }
 

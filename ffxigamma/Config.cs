@@ -73,10 +73,8 @@ namespace ffxigamma {
             };
         }
 
-        public static Config Default {
-            get {
-                return new Config { Version = App.Version };
-            }
+        public static Config Default() {
+            return new Config { Version = App.Version };
         }
 
         [XmlIgnore]

@@ -38,24 +38,20 @@ namespace ffxigamma {
             }
         }
 
-        public static GlobalKeys Empty {
-            get {
-                return new GlobalKeys(new bool[256], 0);
-            }
+        public static GlobalKeys Empty() {
+            return new GlobalKeys(new bool[256], 0);
         }
 
-        public static GlobalKeys Now {
-            get {
-                var keys = new bool[256];
-                var count = 0;
-                for (int i = 0; i < 256; i++) {
-                    if ((NativeMethods.GetAsyncKeyState(i) & 0x8000) != 0) {
-                        keys[i] = true;
-                        count++;
-                    }
+        public static GlobalKeys Now() {
+            var keys = new bool[256];
+            var count = 0;
+            for (int i = 0; i < 256; i++) {
+                if ((NativeMethods.GetAsyncKeyState(i) & 0x8000) != 0) {
+                    keys[i] = true;
+                    count++;
                 }
-                return new GlobalKeys(keys, count);
             }
+            return new GlobalKeys(keys, count);
         }
 
         public static GlobalKeys Diff(GlobalKeys a, GlobalKeys b) {
