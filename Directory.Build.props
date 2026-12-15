@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <OutputRootDir>$(MSBuildThisFileDirectory)outputs\</OutputRootDir>
+    <OutputProjectRootDir>$(OutputRootDir)$(MSBuildProjectName)\</OutputProjectRootDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <BaseOutputPath>$(OutputProjectRootDir)bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(OutputProjectRootDir)obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

@@ -1,12 +1,4 @@
-﻿<Project>
- <PropertyGroup>
-  <MyOutputsDir>$(SolutionDir)outputs\$(MSBuildProjectName)\</MyOutputsDir>
-  <BaseIntermediateOutputPath>$(MyOutputsDir)obj\</BaseIntermediateOutputPath>
-  <BaseOutputPath>$(MyOutputsDir)bin\</BaseOutputPath>
- </PropertyGroup>
-
- <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-
+﻿<Project Sdk="Microsoft.NET.Sdk">
  <PropertyGroup>
   <OutputType>WinExe</OutputType>
   <TargetFramework>net11.0-windows</TargetFramework>
@@ -19,6 +11,4 @@
   <Platforms>x64;x86</Platforms>
   <NoWarn>1701;1702;CA1416</NoWarn>
  </PropertyGroup>
-
- <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>
