@@ -32,6 +32,7 @@ namespace ffxigamma {
         public bool EnableImageText { get; set; }
         public ImageText[] ImageTextList { get; set; }
         public bool EnableNotify { get; set; }
+        public string CaptureType { get; set; }
 
         public Config() {
             this.AppGamma = 1.8 / 2.2;
@@ -71,6 +72,7 @@ namespace ffxigamma {
                 new HotKeySettings("VolumeUp", Keys.F12, false, true, false),
                 new HotKeySettings("VolumeDown", Keys.F11,false, true, false),
             };
+            this.CaptureType = "BitBlt";
         }
 
         public static Config Default() {

@@ -4,7 +4,10 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="ffxigamma/ffxigamma-dotnet.csproj">
+    <BuildDependency Project="wgcapture/wgcapture/wgcapture.vcxproj" />
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="*|x86" Project="x86" />
   </Project>
+  <Project Path="wgcapture/wgcapture/wgcapture.vcxproj" Id="d4d66806-c518-4228-99a9-a330ed5629c4" />
+  <Project Path="wgcapture/wgcdotnet/wgcdotnet.csproj" />
 </Solution>

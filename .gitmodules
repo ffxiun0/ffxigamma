@@ -1,0 +1,3 @@
+[submodule "wgcapture"]
+	path = wgcapture
+	url = https://github.com/ffxiun0/wgcapture.git

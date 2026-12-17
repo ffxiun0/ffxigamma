@@ -27,12 +27,14 @@ namespace ffxigamma {
         private const int SetWindowPositionDelay = 100;
         private const float VolumeStep = 0.02f;
         private const string pipeName = "ffxigamma-remote-control";
+        private static readonly TimeSpan CaptureSessionIdleTimeout = TimeSpan.FromMinutes(10);
 
         private Config config;
         private SecureConfig secureConfig;
         private Screen[] prevScreens;
         private Settings editSettings;
         private VolumeIndicator volumeIndicator;
+        private ICaptureSession captureSession;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool EnableAutoStartProgram { get; set; } = false;
@@ -49,6 +51,7 @@ namespace ffxigamma {
             prevScreens = new Screen[0];
             editSettings = new Settings();
             volumeIndicator = new VolumeIndicator();
+            captureSession = new BitBltCapture();
 
             SetShieldIcon(uiContextStartFFXI);
             SetShieldIcon(uiContextRestartAdminMode);
@@ -187,6 +190,20 @@ namespace ffxigamma {
                 config.EnableHotKeyCapture || config.EnableHotKeyVolumeControl;
 
             windowMonitor.Filter = wnd => IsTargetWindow(wnd);
+
+            var old = captureSession;
+            captureSession = CreateCaptureSession(config.CaptureType);
+            old.Dispose();
+        }
+
+        private static ICaptureSession CreateCaptureSession(string captureType) {
+            switch (captureType) {
+                case "WGC":
+                    WgcCapture.WarmUpAsync();
+                    return new WgcCapture(CaptureSessionIdleTimeout);
+                default:
+                    return new BitBltCapture();
+            }
         }
 
         private static string GetConfigPath() {
@@ -286,8 +303,13 @@ namespace ffxigamma {
         private void CaptureToClipboard(Window wnd) {
             if (!IsCapturableWindow(wnd)) return;
 
-            var bmp = CaptureWithEffects(wnd);
-            Clipboard.SetDataObject(bmp);
+            try {
+                var bmp = CaptureWithEffects(wnd);
+                Clipboard.SetDataObject(bmp);
+            }
+            catch (CaptureException ex) {
+                Popup.Error(ex.Message);
+            }
         }
 
         private void CaptureSaveAs(Window wnd) {
@@ -300,6 +322,9 @@ namespace ffxigamma {
                     if (uiSaveAs.ShowDialog(this) == DialogResult.OK)
                         SaveImage(bmp, uiSaveAs.FileName);
                 }
+            }
+            catch (CaptureException ex) {
+                Popup.Error(ex.Message);
             }
             finally {
                 uiSaveAs.Tag = null;
@@ -318,11 +343,16 @@ namespace ffxigamma {
             var folder = GetCaptureSaveFolder(time);
             if (!CreateSubFolder(folder)) return;
 
-            var path = GetCaptureFileName(folder, time);
-            using (var bmp = CaptureWithEffects(wnd, time)) {
-                SaveImage(bmp, path);
+            try {
+                var path = GetCaptureFileName(folder, time);
+                using (var bmp = CaptureWithEffects(wnd, time)) {
+                    SaveImage(bmp, path);
+                }
+                ShowNotifySaved(path);
             }
-            ShowNotifySaved(path);
+            catch (CaptureException ex) {
+                Popup.Error(ex.Message);
+            }
         }
 
         private bool CreateSubFolder(string path) {
@@ -380,7 +410,7 @@ namespace ffxigamma {
         }
 
         private Bitmap CaptureWithEffects(Window wnd, DateTime time) {
-            var bmp = wnd.Capture();
+            var bmp = captureSession.Capture(wnd);
 
             if (config.EnableImageGamma) {
                 var gamma = new Gamma(config.AppGamma);
@@ -708,6 +738,7 @@ namespace ffxigamma {
             ResetScreenGamma();
             windowMonitor.Start();
             StartRemoteControl();
+            captureSessionPurgeTimer.Start();
 
             if (OpenSettings)
                 EditSettings();
@@ -826,6 +857,10 @@ namespace ffxigamma {
         private void RemoteControl_CommandReceived(object sender, string command) {
             if (command == "StartProgram")
                 AutoStartProgram();
+        }
+
+        private void captureSessionPurgeTimer_Tick(object sender, EventArgs e) {
+            captureSession.Purge();
         }
     }
 }

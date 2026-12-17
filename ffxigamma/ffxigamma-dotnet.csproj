@@ -11,4 +11,17 @@
   <Platforms>x64;x86</Platforms>
   <NoWarn>1701;1702;CA1416</NoWarn>
  </PropertyGroup>
+ <ItemGroup>
+   <ProjectReference Include="..\wgcapture\wgcdotnet\wgcdotnet.csproj" />
+ </ItemGroup>
+ <PropertyGroup>
+   <WgcOutputDir>..\wgcapture\outputs\native\$(Platform)\$(Configuration)\</WgcOutputDir>
+ </PropertyGroup>
+ <Target Name="CopyWgcaptureNative" AfterTargets="Build">
+   <ItemGroup>
+     <WgcNativeFile Include="$(WgcOutputDir)wgcapture.dll;$(WgcOutputDir)wgcapture.pdb" />
+   </ItemGroup>
+   <Warning Condition="!Exists('$(WgcOutputDir)wgcapture.dll')" Text="wgcapture.dll ($(Platform) $(Configuration)) not found: $(WgcOutputDir)" />
+   <Copy SourceFiles="@(WgcNativeFile)" DestinationFolder="$(OutputPath)" Condition="Exists('%(FullPath)')" SkipUnchangedFiles="true" />
+ </Target>
 </Project>

@@ -44,6 +44,7 @@
             this.globalKeyReader = new ffxigamma.GlobalKeyReader(this.components);
             this.windowMonitor = new ffxigamma.WindowMonitor(this.components);
             this.remoteControl = new ffxigamma.RemoteControl(this.components);
+            this.captureSessionPurgeTimer = new System.Windows.Forms.Timer(this.components);
             this.uiContextMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -189,6 +190,11 @@
             // 
             this.remoteControl.CommandReceived += new ffxigamma.RemoteControlEventHandler(this.RemoteControl_CommandReceived);
             // 
+            // captureSessionPurgeTimer
+            // 
+            this.captureSessionPurgeTimer.Interval = 500;
+            this.captureSessionPurgeTimer.Tick += new System.EventHandler(this.captureSessionPurgeTimer_Tick);
+            // 
             // App
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -227,6 +233,7 @@
         private System.Windows.Forms.ToolStripMenuItem uiContextMute;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
         private RemoteControl remoteControl;
+        private System.Windows.Forms.Timer captureSessionPurgeTimer;
     }
 }
 

@@ -73,6 +73,7 @@
       <DependentUpon>App.cs</DependentUpon>
     </Compile>
     <Compile Include="ApplicationVolumeControl.cs" />
+    <Compile Include="Capture.cs" />
     <Compile Include="CommandLine.cs" />
     <Compile Include="CommandLineEncoder.cs" />
     <Compile Include="CommandLineParser.cs" />
@@ -190,12 +191,21 @@
   <ItemGroup>
     <None Include="Resources\icon.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\wgcapture\wgcdotnet\wgcdotnet.csproj">
+      <Project>{81294790-aa1a-a4a9-caf4-c688c3795be4}</Project>
+      <Name>wgcdotnet</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <PropertyGroup>
+    <WgcOutputDir>..\wgcapture\outputs\native\$(Platform)\$(Configuration)\</WgcOutputDir>
+  </PropertyGroup>
+  <Target Name="CopyWgcaptureNative" AfterTargets="Build">
+    <ItemGroup>
+      <WgcNativeFile Include="$(WgcOutputDir)wgcapture.dll;$(WgcOutputDir)wgcapture.pdb" />
+    </ItemGroup>
+    <Warning Condition="!Exists('$(WgcOutputDir)wgcapture.dll')" Text="wgcapture.dll ($(Platform) $(Configuration)) not found: $(WgcOutputDir)" />
+    <Copy SourceFiles="@(WgcNativeFile)" DestinationFolder="$(OutputPath)" Condition="Exists('%(FullPath)')" SkipUnchangedFiles="true" />
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

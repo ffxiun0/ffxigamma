@@ -103,6 +103,8 @@ namespace ffxigamma {
                 uiImageTextList.Items.Add(text);
 
             uiEnableNotify.Checked = config.EnableNotify;
+
+            uiCaptureTypeName.Text = config.CaptureType;
         }
 
         private Config GetConfigFromUI() {
@@ -142,6 +144,8 @@ namespace ffxigamma {
             config.ImageTextList = itlist.ToArray();
 
             config.EnableNotify = uiEnableNotify.Checked;
+
+            config.CaptureType = uiCaptureTypeName.Text;
 
             return config;
         }

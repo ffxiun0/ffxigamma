@@ -5,8 +5,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
 
 namespace ffxigamma {
     public class Window {
@@ -74,69 +72,6 @@ namespace ffxigamma {
             uint pid;
             NativeMethods.GetWindowThreadProcessId(hWnd, out pid);
             return (int)pid;
-        }
-
-        public Bitmap Capture() {
-            if (IsIconic()) return null;
-
-            var rect = GetRealResolutionClientRect();
-            var bmp = CreateRealResolutionBitmap(rect);
-
-            using (var gBmp = Graphics.FromImage(bmp))
-            using (var gWnd = Graphics.FromHwnd(hWnd)) {
-                NativeMethods.BitBlt(gBmp, rect, gWnd, Point.Empty, NativeMethods.SRCCOPY);
-            }
-
-            return bmp;
-        }
-
-        private Bitmap CreateRealResolutionBitmap(Rectangle rect) {
-            var bmp = new Bitmap(rect.Width, rect.Height, PixelFormat.Format24bppRgb);
-
-            var scale = GetCompatibilityScreenScaling();
-            var dpiX = bmp.HorizontalResolution / scale.X;
-            var dpiY = bmp.VerticalResolution / scale.Y;
-            bmp.SetResolution(dpiX, dpiY);
-
-            return bmp;
-        }
-
-        private Rectangle GetRealResolutionClientRect() {
-            var rect = GetClientRect();
-            var scale = GetCompatibilityScreenScaling();
-
-            var width = (int)Math.Floor(rect.Width / scale.X + 0.5);
-            var height = (int)Math.Floor(rect.Height / scale.Y + 0.5);
-
-            return new Rectangle(0, 0, width, height);
-        }
-
-        private PointF GetCompatibilityScreenScaling() {
-            var win = GetWindowRect();
-            var dev = GetDeviceRect();
-
-            if (dev.IsEmpty)
-                return new PointF(1, 1);
-
-            var scaleX = (float)win.Width / dev.Width;
-            var scaleY = (float)win.Height / dev.Height;
-
-            return new PointF(scaleX, scaleY);
-        }
-
-        private Rectangle GetDeviceRect() {
-            using (var g = Graphics.FromHwnd(hWnd))
-            using (var hdc = g.GetHdcSafe()) {
-                var hbmp = NativeMethods.GetCurrentObject(hdc, NativeMethods.OBJ_BITMAP);
-                if (hbmp == IntPtr.Zero)
-                    return Rectangle.Empty;
-
-                var sbmp = new NativeMethods.BITMAP();
-                if (NativeMethods.GetObject(hbmp, Marshal.SizeOf(sbmp), ref sbmp) == 0)
-                    return Rectangle.Empty;
-
-                return new Rectangle(0, 0, sbmp.bmWidth, sbmp.bmHeight);
-            }
         }
 
         public static Window FindWindow(string className, string windowName) {
