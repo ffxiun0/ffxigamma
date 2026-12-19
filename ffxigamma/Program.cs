@@ -10,6 +10,8 @@ using System.Windows.Forms;
 
 namespace ffxigamma {
     static class Program {
+        private const string AppMutexName = "ffxigamma-app-mutex";
+
         [STAThread]
         static int Main() {
 #if NET6_0_OR_GREATER
@@ -57,11 +59,13 @@ namespace ffxigamma {
                 return 0;
             }
 
-            var app = new App();
-            app.EnableAutoStartProgram = HaveOption("/ffxi") || config.StartFFXI;
-            app.OpenSettings = HaveOption("/settings");
+            using (new Mutex(false, AppMutexName)) {
+                var app = new App();
+                app.EnableAutoStartProgram = HaveOption("/ffxi") || config.StartFFXI;
+                app.OpenSettings = HaveOption("/settings");
 
-            Application.Run(app);
+                Application.Run(app);
+            }
 
             return 0;
         }
