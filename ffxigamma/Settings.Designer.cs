@@ -23,6 +23,7 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Settings));
             this.label1 = new System.Windows.Forms.Label();
             this.uiAppGamma = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -35,9 +36,19 @@
             this.uiCancel = new System.Windows.Forms.Button();
             this.uiReset = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.label16 = new System.Windows.Forms.Label();
+            this.uiUninstallDx811 = new System.Windows.Forms.Button();
+            this.uiInstallDx811 = new System.Windows.Forms.Button();
+            this.uiLabelEnableDx811Gamma = new System.Windows.Forms.Label();
+            this.uiLabelEnableDisplayGamma = new System.Windows.Forms.Label();
+            this.uiLabelDisableGamma = new System.Windows.Forms.Label();
+            this.uiEnableDx811Gamma = new System.Windows.Forms.RadioButton();
+            this.uiEnableDisplayGamma = new System.Windows.Forms.RadioButton();
+            this.uiDisableGamma = new System.Windows.Forms.RadioButton();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.uiCaptureTypeName = new System.Windows.Forms.ComboBox();
-            this.label9 = new System.Windows.Forms.Label();
+            this.uiLabelCaptureTypeName = new System.Windows.Forms.Label();
             this.uiImageTextDelete = new System.Windows.Forms.Button();
             this.uiImageTextEdit = new System.Windows.Forms.Button();
             this.uiImageTextAdd = new System.Windows.Forms.Button();
@@ -84,6 +95,7 @@
             this.uiFolderDialog = new System.Windows.Forms.FolderBrowserDialog();
             this.uiProgramDialog = new System.Windows.Forms.OpenFileDialog();
             this.tabControl1.SuspendLayout();
+            this.tabPage5.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.tabPage4.SuspendLayout();
@@ -207,6 +219,7 @@
             // 
             // tabControl1
             // 
+            this.tabControl1.Controls.Add(this.tabPage5);
             this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage4);
@@ -218,10 +231,121 @@
             this.tabControl1.Size = new System.Drawing.Size(372, 331);
             this.tabControl1.TabIndex = 0;
             // 
+            // tabPage5
+            // 
+            this.tabPage5.Controls.Add(this.label16);
+            this.tabPage5.Controls.Add(this.uiUninstallDx811);
+            this.tabPage5.Controls.Add(this.uiInstallDx811);
+            this.tabPage5.Controls.Add(this.uiLabelEnableDx811Gamma);
+            this.tabPage5.Controls.Add(this.uiLabelEnableDisplayGamma);
+            this.tabPage5.Controls.Add(this.uiLabelDisableGamma);
+            this.tabPage5.Controls.Add(this.uiEnableDx811Gamma);
+            this.tabPage5.Controls.Add(this.uiEnableDisplayGamma);
+            this.tabPage5.Controls.Add(this.uiDisableGamma);
+            this.tabPage5.Location = new System.Drawing.Point(4, 22);
+            this.tabPage5.Name = "tabPage5";
+            this.tabPage5.Size = new System.Drawing.Size(364, 305);
+            this.tabPage5.TabIndex = 5;
+            this.tabPage5.Text = "ガンマ補正";
+            this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // label16
+            // 
+            this.label16.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label16.Location = new System.Drawing.Point(23, 141);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(333, 154);
+            this.label16.TabIndex = 8;
+            this.label16.Text = resources.GetString("label16.Text");
+            // 
+            // uiUninstallDx811
+            // 
+            this.uiUninstallDx811.Location = new System.Drawing.Point(143, 110);
+            this.uiUninstallDx811.Name = "uiDx811Uninstall";
+            this.uiUninstallDx811.Size = new System.Drawing.Size(112, 23);
+            this.uiUninstallDx811.TabIndex = 7;
+            this.uiUninstallDx811.Text = "アンイストール";
+            this.uiUninstallDx811.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.uiUninstallDx811.UseVisualStyleBackColor = true;
+            this.uiUninstallDx811.Click += uiUninstallDx811_Click;
+            // 
+            // uiInstallDx811
+            // 
+            this.uiInstallDx811.Location = new System.Drawing.Point(25, 110);
+            this.uiInstallDx811.Name = "uiDx811Install";
+            this.uiInstallDx811.Size = new System.Drawing.Size(112, 23);
+            this.uiInstallDx811.TabIndex = 6;
+            this.uiInstallDx811.Text = "インストール";
+            this.uiInstallDx811.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.uiInstallDx811.UseVisualStyleBackColor = true;
+            this.uiInstallDx811.Click += uiInstallDx811_Click;
+            // 
+            // uiLabelEnableDx811Gamma
+            // 
+            this.uiLabelEnableDx811Gamma.AutoSize = true;
+            this.uiLabelEnableDx811Gamma.Location = new System.Drawing.Point(23, 90);
+            this.uiLabelEnableDx811Gamma.Name = "uiLabelEnableDx811Gamma";
+            this.uiLabelEnableDx811Gamma.Size = new System.Drawing.Size(200, 12);
+            this.uiLabelEnableDx811Gamma.TabIndex = 5;
+            this.uiLabelEnableDx811Gamma.Text = "ウィンドウ内だけガンマ補正を適用します。";
+            // 
+            // uiLabelEnableDisplayGamma
+            // 
+            this.uiLabelEnableDisplayGamma.AutoSize = true;
+            this.uiLabelEnableDisplayGamma.Location = new System.Drawing.Point(23, 56);
+            this.uiLabelEnableDisplayGamma.Name = "uiLabelEnableDisplayGamma";
+            this.uiLabelEnableDisplayGamma.Size = new System.Drawing.Size(212, 12);
+            this.uiLabelEnableDisplayGamma.TabIndex = 3;
+            this.uiLabelEnableDisplayGamma.Text = "ディスプレイ全体にガンマ補正を適用します。";
+            // 
+            // uiLabelDisableGamma
+            // 
+            this.uiLabelDisableGamma.AutoSize = true;
+            this.uiLabelDisableGamma.Location = new System.Drawing.Point(23, 22);
+            this.uiLabelDisableGamma.Name = "uiLabelDisableGamma";
+            this.uiLabelDisableGamma.Size = new System.Drawing.Size(159, 12);
+            this.uiLabelDisableGamma.TabIndex = 1;
+            this.uiLabelDisableGamma.Text = "ガンマ補正機能を無効にします。";
+            // 
+            // uiEnableDx811Gamma
+            // 
+            this.uiEnableDx811Gamma.AutoSize = true;
+            this.uiEnableDx811Gamma.Location = new System.Drawing.Point(8, 71);
+            this.uiEnableDx811Gamma.Name = "uiEnableDx811Gamma";
+            this.uiEnableDx811Gamma.Size = new System.Drawing.Size(56, 16);
+            this.uiEnableDx811Gamma.TabIndex = 4;
+            this.uiEnableDx811Gamma.TabStop = true;
+            this.uiEnableDx811Gamma.Text = "DX811";
+            this.uiEnableDx811Gamma.UseVisualStyleBackColor = true;
+            // 
+            // uiEnableDisplayGamma
+            // 
+            this.uiEnableDisplayGamma.AutoSize = true;
+            this.uiEnableDisplayGamma.Location = new System.Drawing.Point(8, 37);
+            this.uiEnableDisplayGamma.Name = "uiEnableDisplayGamma";
+            this.uiEnableDisplayGamma.Size = new System.Drawing.Size(76, 16);
+            this.uiEnableDisplayGamma.TabIndex = 2;
+            this.uiEnableDisplayGamma.TabStop = true;
+            this.uiEnableDisplayGamma.Text = "ディスプレイ";
+            this.uiEnableDisplayGamma.UseVisualStyleBackColor = true;
+            // 
+            // uiDisableGamma
+            // 
+            this.uiDisableGamma.AutoSize = true;
+            this.uiDisableGamma.Location = new System.Drawing.Point(8, 3);
+            this.uiDisableGamma.Name = "uiDisableGamma";
+            this.uiDisableGamma.Size = new System.Drawing.Size(47, 16);
+            this.uiDisableGamma.TabIndex = 0;
+            this.uiDisableGamma.TabStop = true;
+            this.uiDisableGamma.Text = "無効";
+            this.uiDisableGamma.UseVisualStyleBackColor = true;
+            // 
             // tabPage3
             // 
             this.tabPage3.Controls.Add(this.uiCaptureTypeName);
-            this.tabPage3.Controls.Add(this.label9);
+            this.tabPage3.Controls.Add(this.uiLabelCaptureTypeName);
             this.tabPage3.Controls.Add(this.uiImageTextDelete);
             this.tabPage3.Controls.Add(this.uiImageTextEdit);
             this.tabPage3.Controls.Add(this.uiImageTextAdd);
@@ -258,14 +382,14 @@
             this.uiCaptureTypeName.Size = new System.Drawing.Size(92, 20);
             this.uiCaptureTypeName.TabIndex = 1;
             // 
-            // label9
+            // uiLabelCaptureTypeName
             // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(8, 9);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(91, 12);
-            this.label9.TabIndex = 0;
-            this.label9.Text = "キャプチャ方式(&C):";
+            this.uiLabelCaptureTypeName.AutoSize = true;
+            this.uiLabelCaptureTypeName.Location = new System.Drawing.Point(8, 9);
+            this.uiLabelCaptureTypeName.Name = "uiLabelCaptureTypeName";
+            this.uiLabelCaptureTypeName.Size = new System.Drawing.Size(91, 12);
+            this.uiLabelCaptureTypeName.TabIndex = 0;
+            this.uiLabelCaptureTypeName.Text = "キャプチャ方式(&C):";
             // 
             // uiImageTextDelete
             // 
@@ -443,9 +567,9 @@
             this.uiEnableImageGamma.AutoSize = true;
             this.uiEnableImageGamma.Location = new System.Drawing.Point(8, 32);
             this.uiEnableImageGamma.Name = "uiEnableImageGamma";
-            this.uiEnableImageGamma.Size = new System.Drawing.Size(153, 16);
+            this.uiEnableImageGamma.Size = new System.Drawing.Size(196, 16);
             this.uiEnableImageGamma.TabIndex = 2;
-            this.uiEnableImageGamma.Text = "ガンマ補正を有効にする(&G)";
+            this.uiEnableImageGamma.Text = "保存する画像にガンマ補正をする(&G)";
             this.uiEnableImageGamma.UseVisualStyleBackColor = true;
             // 
             // tabPage2
@@ -743,6 +867,8 @@
             this.Text = "FFXI Gamma";
             this.Load += new System.EventHandler(this.Settings_Load);
             this.tabControl1.ResumeLayout(false);
+            this.tabPage5.ResumeLayout(false);
+            this.tabPage5.PerformLayout();
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
             this.tabPage2.ResumeLayout(false);
@@ -817,6 +943,16 @@
         private System.Windows.Forms.CheckBox uiEnableImageSubFolder;
         private System.Windows.Forms.ComboBox uiImageSubFolderFormat;
         private System.Windows.Forms.ComboBox uiCaptureTypeName;
-        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label uiLabelCaptureTypeName;
+        private System.Windows.Forms.TabPage tabPage5;
+        private System.Windows.Forms.RadioButton uiEnableDx811Gamma;
+        private System.Windows.Forms.RadioButton uiEnableDisplayGamma;
+        private System.Windows.Forms.RadioButton uiDisableGamma;
+        private System.Windows.Forms.Label uiLabelEnableDx811Gamma;
+        private System.Windows.Forms.Label uiLabelEnableDisplayGamma;
+        private System.Windows.Forms.Label uiLabelDisableGamma;
+        private System.Windows.Forms.Button uiUninstallDx811;
+        private System.Windows.Forms.Button uiInstallDx811;
+        private System.Windows.Forms.Label label16;
     }
 }

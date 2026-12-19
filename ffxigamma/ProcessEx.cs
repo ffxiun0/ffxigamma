@@ -5,6 +5,8 @@
 using CLParser;
 using Microsoft.Win32.SafeHandles;
 using System;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -28,6 +30,25 @@ namespace ffxigamma {
 
         public static StartResult StartAdmin(string exe, params string[] args) {
             return Start("runas", exe, args);
+        }
+
+        public static (StartResult, int) StartAdminWithExitCode(string exe, params string[] args) {
+            var psi = new ProcessStartInfo {
+                FileName = exe,
+                Arguments = CommandLine.ToString(args),
+                UseShellExecute = true,
+                Verb = "runas",
+            };
+
+            try {
+                using (var p = Process.Start(psi)) {
+                    p.WaitForExit();
+                    return (StartResult.Success, p.ExitCode);
+                }
+            }
+            catch (Win32Exception ex) {
+                return (ToStartResult(ex.NativeErrorCode), -1);
+            }
         }
 
         private static StartResult Start(string operation, string exe, params string[] args) {

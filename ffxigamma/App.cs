@@ -32,6 +32,7 @@ namespace ffxigamma {
         private Config config;
         private SecureConfig secureConfig;
         private Screen[] prevScreens;
+        private bool screenGammaHasChanged;
         private Settings editSettings;
         private VolumeIndicator volumeIndicator;
         private ICaptureSession captureSession;
@@ -49,6 +50,7 @@ namespace ffxigamma {
             config = LoadConfig(true);
             secureConfig = LoadSecureConfig(true);
             prevScreens = new Screen[0];
+            screenGammaHasChanged = false;
             editSettings = new Settings();
             volumeIndicator = new VolumeIndicator();
             captureSession = new BitBltCapture();
@@ -65,6 +67,9 @@ namespace ffxigamma {
         }
 
         private void UpdateScreenGamma(IEnumerable<WindowInfo> wndInfos) {
+            if (config.Dx811IsInstalled) return;
+            if (config.GammaMode != "display") return;
+
             var gammaWindows = ExtractGammaWindows(wndInfos);
             var usingScreens = FindUsingScreens(gammaWindows);
 
@@ -127,9 +132,12 @@ namespace ffxigamma {
                     ? config.AppGamma : config.SystemGamma;
                 NativeMethods.SetDeviceGammaRamp(screen, gamma);
             }
+            screenGammaHasChanged = true;
         }
 
         private void ResetScreenGamma() {
+            if (!screenGammaHasChanged) return;
+
             foreach (var screen in Screen.AllScreens)
                 NativeMethods.SetDeviceGammaRamp(screen, config.SystemGamma);
             prevScreens = new Screen[0];
@@ -192,17 +200,16 @@ namespace ffxigamma {
             windowMonitor.Filter = wnd => IsTargetWindow(wnd);
 
             var old = captureSession;
-            captureSession = CreateCaptureSession(config.CaptureType);
+            captureSession = CreateCaptureSession(config);
             old.Dispose();
         }
 
-        private static ICaptureSession CreateCaptureSession(string captureType) {
-            switch (captureType) {
-                case "WGC":
-                    WgcCapture.WarmUpAsync();
-                    return new WgcCapture(CaptureSessionIdleTimeout);
-                default:
-                    return new BitBltCapture();
+        private static ICaptureSession CreateCaptureSession(Config config) {
+            if (config.Dx811IsInstalled || config.CaptureType == "WGC") {
+                WgcCapture.WarmUpAsync();
+                return new WgcCapture(CaptureSessionIdleTimeout);
+            } else {
+                return new BitBltCapture();
             }
         }
 
@@ -231,8 +238,15 @@ namespace ffxigamma {
             } else {
                 editSettings.Config = config;
                 editSettings.SecureConfig = secureConfig;
-                if (editSettings.ShowDialog(this) == DialogResult.OK)
+                if (editSettings.ShowDialog(this) == DialogResult.OK) {
                     ApplySettings(editSettings);
+                } else {
+                    if (editSettings.Action == SettingsAction.Dx811Installed ||
+                        editSettings.Action == SettingsAction.Dx811Uninstalled) {
+                        config.Dx811RecheckInstalled();
+                        ApplyConfig(config);
+                    }
+                }
             }
         }
 
@@ -412,7 +426,7 @@ namespace ffxigamma {
         private Bitmap CaptureWithEffects(Window wnd, DateTime time) {
             var bmp = captureSession.Capture(wnd);
 
-            if (config.EnableImageGamma) {
+            if (config.EnableImageGamma && !config.Dx811IsInstalled) {
                 var gamma = new Gamma(config.AppGamma);
                 gamma.ApplyTo(bmp);
             }

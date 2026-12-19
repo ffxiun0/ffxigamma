@@ -79,6 +79,7 @@
     <Compile Include="CommandLineParser.cs" />
     <Compile Include="Config.cs" />
     <Compile Include="CoreAudio.cs" />
+    <Compile Include="Dx811.cs" />
     <Compile Include="FFXI.cs" />
     <Compile Include="Gamma.cs" />
     <Compile Include="GlobalKeyEventArgs.cs" />

@@ -15,13 +15,17 @@ using System.Xml.Serialization;
 
 namespace ffxigamma {
     public class Config {
+        private bool dx811IsInstalled;
+
         public string Version { get; set; }
+        public string GammaMode { get; set; }
         public double AppGamma { get; set; }
         public double SystemGamma { get; set; }
         public bool AdminMode { get; set; }
         public bool StartFFXI { get; set; }
         public string StartProgramType { get; set; }
         public bool EnableSaveWindowPosition { get; set; }
+        public string CaptureType { get; set; }
         public bool EnableImageGamma { get; set; }
         public string ImageFolder { get; set; }
         public bool EnableImageSubFolder { get; set; }
@@ -32,9 +36,11 @@ namespace ffxigamma {
         public bool EnableImageText { get; set; }
         public ImageText[] ImageTextList { get; set; }
         public bool EnableNotify { get; set; }
-        public string CaptureType { get; set; }
 
         public Config() {
+            this.dx811IsInstalled = Dx811.IsInstalled();
+
+            this.GammaMode = "display";
             this.AppGamma = 1.8 / 2.2;
             this.SystemGamma = 1.0;
             this.AdminMode = false;
@@ -44,6 +50,7 @@ namespace ffxigamma {
             this.WindowSettingsList = new WindowSettings[] {
                 new WindowSettings() { Name = "FINAL FANTASY XI" },
             };
+            this.CaptureType = "BitBlt";
             this.EnableImageGamma = true;
             this.ImageFolder = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
             this.EnableImageSubFolder = false;
@@ -72,12 +79,15 @@ namespace ffxigamma {
                 new HotKeySettings("VolumeUp", Keys.F12, false, true, false),
                 new HotKeySettings("VolumeDown", Keys.F11,false, true, false),
             };
-            this.CaptureType = "BitBlt";
         }
 
         public static Config Default() {
             return new Config { Version = App.Version };
         }
+
+        [XmlIgnore]
+        public bool Dx811IsInstalled => dx811IsInstalled;
+        public bool Dx811RecheckInstalled() => dx811IsInstalled = Dx811.IsInstalled();
 
         [XmlIgnore]
         public ImageFormat ImageFormat {

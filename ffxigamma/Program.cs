@@ -11,41 +11,50 @@ using System.Windows.Forms;
 namespace ffxigamma {
     static class Program {
         [STAThread]
-        static void Main() {
+        static int Main() {
 #if NET6_0_OR_GREATER
             ApplicationConfiguration.Initialize();
 #else
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 #endif
+            if (HaveOption("/dx811-install"))
+                return Dx811Install();
+            if (HaveOption("/dx811-uninstall"))
+                return Dx811Uninstall();
 
             var config = App.LoadConfig(false);
 
             if (HaveOption("/restart")) {
                 if (!WaitForClose(5)) {
                     Popup.Error(Properties.Resources.RestartFail);
-                    return;
+                    return 1;
                 }
             }
 
             if (IsRunning()) {
                 if (HaveOption("/ffxi") || config.StartFFXI) {
-                    if (!RemoteStartProgram())
+                    if (!RemoteStartProgram()) {
                         Popup.Error(Properties.Resources.RemoteControlFail);
+                        return 1;
+                    }
                 } else {
                     Popup.Warning(Properties.Resources.AlreadyRunning);
+                    return 1;
                 }
-                return;
+                return 0;
             }
 
             if (config.AdminMode && !IsAdminMode()) {
                 if (FFXI.IsRunning()) {
                     if (!Popup.YesNoWarning(Properties.Resources.AdminModeWarning))
-                        return;
+                        return 1;
                 }
-                if (RestartAdminMode() == StartResult.Failure)
+                if (RestartAdminMode() == StartResult.Failure) {
                     Popup.Error(Properties.Resources.RestartFail);
-                return;
+                    return 1;
+                }
+                return 0;
             }
 
             var app = new App();
@@ -53,6 +62,8 @@ namespace ffxigamma {
             app.OpenSettings = HaveOption("/settings");
 
             Application.Run(app);
+
+            return 0;
         }
 
         private static bool HaveOption(string option) {
@@ -107,6 +118,48 @@ namespace ffxigamma {
         private static bool RemoteStartProgram() {
             var rc = App.GetRemoteControl();
             return rc.SendCommand("StartProgram");
+        }
+
+        public static StartResult Dx811RunInstallProcess() {
+            var path = NativeMethods.GetModuleFileName();
+            var (startResult, exitCode) = ProcessEx.StartAdminWithExitCode(path, "/dx811-install");
+            if (startResult == StartResult.Success) {
+                if (exitCode != 0)
+                    return StartResult.Failure;
+            }
+            return startResult;
+        }
+
+        public static StartResult Dx811RunUninstallProcess() {
+            var path = NativeMethods.GetModuleFileName();
+            var (startResult, exitCode) = ProcessEx.StartAdminWithExitCode(path, "/dx811-uninstall");
+            if (startResult == StartResult.Success) {
+                if (exitCode != 0)
+                    return StartResult.Failure;
+            }
+            return startResult;
+        }
+
+        private static int Dx811Install() {
+            try {
+                Dx811.Install();
+                return 0;
+            }
+            catch (Exception ex) {
+                Popup.Error(ex.Message);
+                return 1;
+            }
+        }
+
+        private static int Dx811Uninstall() {
+            try {
+                Dx811.Uninstall();
+                return 0;
+            }
+            catch (Exception ex) {
+                Popup.Error(ex.Message);
+                return 1;
+            }
         }
     }
 }

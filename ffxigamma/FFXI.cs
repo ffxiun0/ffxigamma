@@ -4,6 +4,7 @@
  */
 using Microsoft.Win32;
 using System.Diagnostics;
+using System.IO;
 
 namespace ffxigamma {
     class FFXI {
@@ -29,11 +30,15 @@ namespace ffxigamma {
             return procs.Length > 0;
         }
 
+        public static string GetRootDir() {
+            return (string)GetRegistryValue(KeyInst, "0001", null);
+        }
+
         private static string GetProgramPath() {
-            var path = (string)GetRegistryValue(KeyInst, "0001", null);
+            var path = GetRootDir();
             if (path == null) return null;
 
-            return path + @"\" + "polboot.exe";
+            return Path.Combine(path, "polboot.exe");
         }
 
         public static StartResult Start() {

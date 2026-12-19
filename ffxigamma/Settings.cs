@@ -14,6 +14,8 @@ namespace ffxigamma {
         OK,
         Cancel,
         RestartAdmin,
+        Dx811Installed,
+        Dx811Uninstalled,
     }
 
     public partial class Settings : Form {
@@ -31,6 +33,8 @@ namespace ffxigamma {
 
             Icon = Properties.Resources.Icon;
             uiEditProgramCommandLine.Image = NativeMethods.GetShieldIcon();
+            uiInstallDx811.Image = NativeMethods.GetShieldIcon();
+            uiUninstallDx811.Image = NativeMethods.GetShieldIcon();
 
             inputHotKeyCapture = new InputHotKey();
             inputHotKeyMute = new InputHotKey();
@@ -68,6 +72,10 @@ namespace ffxigamma {
         }
 
         private void SetConfigToUI(Config config) {
+            config.Dx811RecheckInstalled();
+
+            SetGammaMode(config);
+
             uiAppGamma.Text = config.AppGamma.ToString();
             uiSystemGamma.Text = config.SystemGamma.ToString();
             uiAdminMode.Checked = config.AdminMode;
@@ -110,6 +118,11 @@ namespace ffxigamma {
         private Config GetConfigFromUI() {
             var config = new Config();
 
+            if (config.Dx811IsInstalled)
+                config.GammaMode = Config.GammaMode;
+            else
+                config.GammaMode = GetGammaMode();
+
             config.AppGamma = double.Parse(uiAppGamma.Text);
             config.SystemGamma = double.Parse(uiSystemGamma.Text);
             config.AdminMode = uiAdminMode.Checked;
@@ -148,6 +161,56 @@ namespace ffxigamma {
             config.CaptureType = uiCaptureTypeName.Text;
 
             return config;
+        }
+
+        private void SetGammaMode(Config config) {
+            var hasDx811 = config.Dx811IsInstalled;
+
+            uiDisableGamma.Enabled = !hasDx811;
+            uiLabelDisableGamma.Enabled = !hasDx811;
+
+            uiEnableDisplayGamma.Enabled = !hasDx811;
+            uiLabelEnableDisplayGamma.Enabled = !hasDx811;
+
+            uiEnableDx811Gamma.Enabled = hasDx811;
+            uiLabelEnableDx811Gamma.Enabled = hasDx811;
+
+            uiInstallDx811.Enabled = !hasDx811;
+            uiUninstallDx811.Enabled = hasDx811;
+
+            uiCaptureTypeName.Enabled = !hasDx811;
+            uiLabelCaptureTypeName.Enabled = !hasDx811;
+
+            uiEnableImageGamma.Enabled = !hasDx811;
+
+            if (hasDx811) {
+                uiDisableGamma.Checked = false;
+                uiEnableDisplayGamma.Checked = false;
+                uiEnableDx811Gamma.Checked = true;
+            } else {
+                switch (config.GammaMode) {
+                    case "display":
+                        uiDisableGamma.Checked = false;
+                        uiEnableDisplayGamma.Checked = true;
+                        uiEnableDx811Gamma.Checked = false;
+                        break;
+                    default:
+                        uiDisableGamma.Checked = true;
+                        uiEnableDisplayGamma.Checked = false;
+                        uiEnableDx811Gamma.Checked = false;
+                        break;
+                }
+            }
+        }
+
+        private string GetGammaMode() {
+            if (uiEnableDisplayGamma.Checked)
+                return "display";
+
+            if (uiDisableGamma.Checked)
+                return "disable";
+
+            return "disable";
         }
 
         private void SetSecureConfigToUI(SecureConfig secureConfig) {
@@ -338,6 +401,30 @@ namespace ffxigamma {
                     if (CommitSettings(SettingsAction.RestartAdmin))
                         Close();
                 }
+            }
+        }
+
+        private void uiInstallDx811_Click(object sender, System.EventArgs e) {
+            if (FFXI.IsRunning()) {
+                Popup.Warning(this, Properties.Resources.PleaseQuitFFXI);
+                return;
+            }
+
+            if (Program.Dx811RunInstallProcess() == StartResult.Success) {
+                SetConfigToUI(config);
+                Action = SettingsAction.Dx811Uninstalled;
+            }
+        }
+
+        private void uiUninstallDx811_Click(object sender, System.EventArgs e) {
+            if (FFXI.IsRunning()) {
+                Popup.Warning(this, Properties.Resources.PleaseQuitFFXI);
+                return;
+            }
+
+            if (Program.Dx811RunUninstallProcess() == StartResult.Success) {
+                SetConfigToUI(config);
+                Action = SettingsAction.Dx811Uninstalled;
             }
         }
     }

@@ -155,6 +155,9 @@ FINAL FANTASY XI の画面を喪失する可能性があります。
   <data name="NotifySaved" xml:space="preserve">
     <value>画像を保存しました。</value>
   </data>
+  <data name="PleaseQuitFFXI" xml:space="preserve">
+    <value>FINAL FANTASY XI を終了してください。</value>
+  </data>
   <data name="ProgramStartFail" xml:space="preserve">
     <value>プログラムの起動に失敗しました。</value>
   </data>
