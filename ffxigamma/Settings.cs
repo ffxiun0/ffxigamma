@@ -25,6 +25,7 @@ namespace ffxigamma {
         private InputHotKey inputHotKeyVolumeDown;
         private ImageTextEditor imageTextEditor;
         private WindowSettingsEditor windowSettingsEditor;
+        private Dx811Settings dx811Settings;
         private Config config;
         private SecureConfig secureConfig;
 
@@ -42,6 +43,7 @@ namespace ffxigamma {
             inputHotKeyVolumeDown = new InputHotKey();
             imageTextEditor = new ImageTextEditor();
             windowSettingsEditor = new WindowSettingsEditor();
+            dx811Settings = new Dx811Settings();
 
             Config = Config.Default();
         }
@@ -177,6 +179,7 @@ namespace ffxigamma {
 
             uiInstallDx811.Enabled = !hasDx811;
             uiUninstallDx811.Enabled = hasDx811;
+            uiDx811Settings.Enabled = hasDx811;
 
             uiCaptureTypeName.Enabled = !hasDx811;
             uiLabelCaptureTypeName.Enabled = !hasDx811;
@@ -426,6 +429,10 @@ namespace ffxigamma {
                 SetConfigToUI(config);
                 Action = SettingsAction.Dx811Uninstalled;
             }
+        }
+
+        private void uiDx811Settings_Click(object sender, EventArgs e) {
+            dx811Settings.ShowDialog(this);
         }
     }
 }

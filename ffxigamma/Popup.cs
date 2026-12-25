@@ -48,5 +48,11 @@ namespace ffxigamma {
                 MessageBoxDefaultButton.Button2);
             return ret == DialogResult.Yes;
         }
+
+        public static void Exception(IWin32Window owner, Exception ex, string s) {
+            var cname = ex.GetType().FullName;
+            var msg = string.Format("{0}\n\n{1}:\n{2}", s, cname, ex.Message);
+            Error(owner, msg);
+        }
     }
 }

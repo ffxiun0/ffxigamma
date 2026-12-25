@@ -19,7 +19,7 @@ namespace ffxigamma {
         Cancelled,
     }
 
-    class ProcessEx {
+    internal static class ProcessEx {
         public static bool IsUserAnAdmin() {
             return NativeMethods.IsUserAnAdmin();
         }

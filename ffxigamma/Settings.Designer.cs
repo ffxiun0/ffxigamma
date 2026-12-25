@@ -37,6 +37,7 @@
             this.uiReset = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.uiDx811Settings = new System.Windows.Forms.Button();
             this.label16 = new System.Windows.Forms.Label();
             this.uiUninstallDx811 = new System.Windows.Forms.Button();
             this.uiInstallDx811 = new System.Windows.Forms.Button();
@@ -233,6 +234,7 @@
             // 
             // tabPage5
             // 
+            this.tabPage5.Controls.Add(this.uiDx811Settings);
             this.tabPage5.Controls.Add(this.label16);
             this.tabPage5.Controls.Add(this.uiUninstallDx811);
             this.tabPage5.Controls.Add(this.uiInstallDx811);
@@ -249,6 +251,17 @@
             this.tabPage5.Text = "ガンマ補正";
             this.tabPage5.UseVisualStyleBackColor = true;
             // 
+            // uiDx811Settings
+            // 
+            this.uiDx811Settings.Location = new System.Drawing.Point(261, 110);
+            this.uiDx811Settings.Name = "uiDx811Settings";
+            this.uiDx811Settings.Size = new System.Drawing.Size(95, 23);
+            this.uiDx811Settings.TabIndex = 8;
+            this.uiDx811Settings.Text = "DX811 設定...";
+            this.uiDx811Settings.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.uiDx811Settings.UseVisualStyleBackColor = true;
+            this.uiDx811Settings.Click += new System.EventHandler(this.uiDx811Settings_Click);
+            // 
             // label16
             // 
             this.label16.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -257,30 +270,30 @@
             this.label16.Location = new System.Drawing.Point(23, 141);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(333, 154);
-            this.label16.TabIndex = 8;
+            this.label16.TabIndex = 9;
             this.label16.Text = resources.GetString("label16.Text");
             // 
             // uiUninstallDx811
             // 
-            this.uiUninstallDx811.Location = new System.Drawing.Point(143, 110);
-            this.uiUninstallDx811.Name = "uiDx811Uninstall";
-            this.uiUninstallDx811.Size = new System.Drawing.Size(112, 23);
+            this.uiUninstallDx811.Location = new System.Drawing.Point(126, 110);
+            this.uiUninstallDx811.Name = "uiUninstallDx811";
+            this.uiUninstallDx811.Size = new System.Drawing.Size(95, 23);
             this.uiUninstallDx811.TabIndex = 7;
             this.uiUninstallDx811.Text = "アンイストール";
             this.uiUninstallDx811.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.uiUninstallDx811.UseVisualStyleBackColor = true;
-            this.uiUninstallDx811.Click += uiUninstallDx811_Click;
+            this.uiUninstallDx811.Click += new System.EventHandler(this.uiUninstallDx811_Click);
             // 
             // uiInstallDx811
             // 
             this.uiInstallDx811.Location = new System.Drawing.Point(25, 110);
-            this.uiInstallDx811.Name = "uiDx811Install";
-            this.uiInstallDx811.Size = new System.Drawing.Size(112, 23);
+            this.uiInstallDx811.Name = "uiInstallDx811";
+            this.uiInstallDx811.Size = new System.Drawing.Size(95, 23);
             this.uiInstallDx811.TabIndex = 6;
             this.uiInstallDx811.Text = "インストール";
             this.uiInstallDx811.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.uiInstallDx811.UseVisualStyleBackColor = true;
-            this.uiInstallDx811.Click += uiInstallDx811_Click;
+            this.uiInstallDx811.Click += new System.EventHandler(this.uiInstallDx811_Click);
             // 
             // uiLabelEnableDx811Gamma
             // 
@@ -860,7 +873,7 @@
             this.ClientSize = new System.Drawing.Size(372, 361);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.panel1);
-            this.MinimumSize = new System.Drawing.Size(304, 400);
+            this.MinimumSize = new System.Drawing.Size(388, 400);
             this.Name = "Settings";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -954,5 +967,6 @@
         private System.Windows.Forms.Button uiUninstallDx811;
         private System.Windows.Forms.Button uiInstallDx811;
         private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Button uiDx811Settings;
     }
 }

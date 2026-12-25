@@ -8,7 +8,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using System.Security.Principal;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Serialization;
@@ -170,19 +169,12 @@ namespace ffxigamma {
 
         public void Save(string path) {
             using (var fs = File.OpenWrite(path)) {
-                SetOwnerToCurrentUser(path);
+                FileEx.SetOwnerToCurrentUser(path);
 
                 fs.SetLength(0);
                 var xs = new XmlSerializer(typeof(Config));
                 xs.Serialize(fs, this);
             }
-        }
-
-        private static void SetOwnerToCurrentUser(string path) {
-            var fi = new FileInfo(path);
-            var sec = fi.GetAccessControl();
-            sec.SetOwner(WindowsIdentity.GetCurrent().User);
-            fi.SetAccessControl(sec);
         }
     }
 

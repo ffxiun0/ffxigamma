@@ -80,7 +80,14 @@
     <Compile Include="Config.cs" />
     <Compile Include="CoreAudio.cs" />
     <Compile Include="Dx811.cs" />
+    <Compile Include="Dx811Settings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dx811Settings.Designer.cs">
+      <DependentUpon>Dx811Settings.cs</DependentUpon>
+    </Compile>
     <Compile Include="FFXI.cs" />
+    <Compile Include="DirEx.cs" />
     <Compile Include="Gamma.cs" />
     <Compile Include="GlobalKeyEventArgs.cs" />
     <Compile Include="GlobalKeyReader.cs">
@@ -95,6 +102,7 @@
       <DependentUpon>ImageTextEditor.cs</DependentUpon>
     </Compile>
     <Compile Include="ImageTextWriter.cs" />
+    <Compile Include="IniFile.cs" />
     <Compile Include="InputHotKey.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -149,6 +157,9 @@
     <Compile Include="WindowMonitorEventArgs.cs" />
     <EmbeddedResource Include="App.resx">
       <DependentUpon>App.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dx811Settings.resx">
+      <DependentUpon>Dx811Settings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ImageTextEditor.resx">
       <DependentUpon>ImageTextEditor.cs</DependentUpon>

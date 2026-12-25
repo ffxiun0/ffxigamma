@@ -214,22 +214,19 @@ namespace ffxigamma {
         }
 
         private static string GetConfigPath() {
-            return GetAppFolder() + @"\" + ConfigFileName;
+            return Path.Combine(GetAppFolder(), ConfigFileName);
         }
 
         private static string GetSecureConfigPath() {
-            return GetAppFolder() + @"\" + SecureConfigFileName;
+            return Path.Combine(GetAppFolder(), SecureConfigFileName);
         }
 
         private static string GetAppFolder() {
-            var path = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            return path + @"\" + AppFolderName;
+            return DirEx.GetAppDir(AppFolderName);
         }
 
         private static void InitAppFolder() {
-            var path = GetAppFolder();
-            if (!Directory.Exists(path))
-                Directory.CreateDirectory(path);
+            DirEx.InitAppDir(AppFolderName);
         }
 
         private void EditSettings() {
@@ -389,7 +386,7 @@ namespace ffxigamma {
 
         private string GetCaptureSaveFolder(DateTime time) {
             if (config.EnableImageSubFolder)
-                return config.ImageFolder + @"\" + time.ToString(GetSubFolderFormat());
+                return Path.Combine(config.ImageFolder, time.ToString(GetSubFolderFormat()));
             else
                 return config.ImageFolder;
         }
@@ -407,7 +404,7 @@ namespace ffxigamma {
             var name = time.ToString("yyyyMMdd-HHmmss.ff");
             var suffix = config.ImageFormatName;
 
-            return folder + @"\" + name + "." + suffix;
+            return Path.Combine(folder, $"{name}.{suffix}");
         }
 
         private void ShowNotifySaved(string path) {
